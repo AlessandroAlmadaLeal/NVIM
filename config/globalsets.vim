@@ -1,0 +1,30 @@
+syntax on
+set nu
+set fillchars=eob:¦
+set cursorline
+set cursorlineopt=number
+set tabstop=4
+set softtabstop=4
+set shiftwidth=4
+set noexpandtab
+set smarttab
+set smartindent
+set incsearch
+set ignorecase
+set smartcase
+set scrolloff=8
+set colorcolumn=150
+set signcolumn=yes
+set cmdheight=2
+set updatetime=100
+set encoding=utf-8
+set nobackup
+set nowritebackup
+set splitright
+set splitbelow
+set autoread
+set mouse=a
+set clipboard=unnamed
+filetype on
+filetype plugin on
+filetype indent on
