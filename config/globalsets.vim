@@ -13,7 +13,6 @@ set incsearch
 set ignorecase
 set smartcase
 set scrolloff=8
-set colorcolumn=150
 set signcolumn=yes
 set cmdheight=2
 set updatetime=100
