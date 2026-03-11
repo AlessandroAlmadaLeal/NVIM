@@ -11,7 +11,7 @@ call plug#begin()
   Plug 'neoclide/coc.nvim', { 'branch' : 'release'}
   Plug 'honza/vim-snippets'
   Plug 'lukas-reineke/indent-blankline.nvim'
-  Plug 'spgennard/vim-cobol'
+  Plug 'Jorenar/COBOL.vim'
 
   if(has("nvim"))
     Plug 'nvim-lua/plenary.nvim'
