@@ -17,4 +17,7 @@ function! HighlightWordUnderCursor()
 endfunction
 
 autocmd! CursorHold,CursorHoldI * call HighlightWordUnderCursor()
-
+autocmd BufRead,BufNewFile *.cob,*.cbl,*.cpy set filetype=cobol
+autocmd FileType cobolfree set cc=
+autocmd BufNewFile *.cob	0read ~/lang/cobol/header.cob
+autocmd BufNewFile *.cbl	0r ~/lang/cobol/header.cob
