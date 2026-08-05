@@ -31,3 +31,8 @@ source ~/.config/nvim/config/telescope.vim
 
 " Indent blankline configuration (e. g., IndentLine)
 source ~/.config/nvim/config/identblankline.lua
+
+" --- SHORTCUT HELPER POPUP WINDOW ---
+
+" Popup window shotcut.
+source ~/.config/nvim/config/popup.vim

@@ -35,6 +35,8 @@ map <A-Down> <C-w>s
 	nnoremap <C-a> ggVG
 	" Ctrl + i: Autoident all code.
 	nnoremap <C-i> gg=G
+	" Ctrl + F1: Open help window
+	nnoremap ,h :call ShowKeymapsPopup() <CR>
 
 " Open the teminal on horizontal
 map <C-t> :hori term<CR>
