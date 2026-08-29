@@ -17,6 +17,14 @@ function! HighlightWordUnderCursor()
 endfunction
 
 autocmd! CursorHold,CursorHoldI * call HighlightWordUnderCursor()
+
+" ---- COBOL ----------------------------------------------------------
+" Guias visuais de coluna do plugin COBOL.vim: desenha o colorcolumn nas
+" bordas da Area A (coluna 8) e Area B (coluna 12), alem do limite de
+" linha em 72 (formato fixo classico). A cor de fundo do colorcolumn ja
+" esta definida em theme.vim (guibg=DarkRed).
+let g:cobol_colorcolumns = 1
+
 autocmd BufRead,BufNewFile *.cob,*.cbl,*.cpy set filetype=cobol
 autocmd FileType cobolfree set cc=
 autocmd BufNewFile *.cob	0read ~/lang/cobol/header.cob
