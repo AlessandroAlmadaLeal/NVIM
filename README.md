@@ -30,7 +30,7 @@ Shell: ZSH
 ```text
 nvim/
 ├── init.vim
-├── coc-settings.json
+├── coc-settings.json         # obsoleto, mantido só como ponteiro (ver seção CoC)
 └── config/
     ├── plugins.vim
     ├── globalsets.vim
@@ -40,7 +40,9 @@ nvim/
     ├── airline.vim
     ├── ale.vim
     ├── cocconfig.vim
+    ├── coc-settings.json      # configuração real do CoC/LSP, fica aqui
     ├── telescope.vim
+    ├── popup.vim
     └── identblankline.lua
 ```
 
@@ -59,26 +61,95 @@ Sua única responsabilidade é carregar os arquivos modulares localizados em con
 
 A ordem de carregamento respeita a seguinte hierarquia:
 1. Plugins
-2. Configurações globais
+2. Configurações globais (inclui a definição do `mapleader`, que precisa vir antes de qualquer mapeamento)
 3. Tema
 4. Mapeamentos de teclas
 5. Autocomandos
-6. Configurações específicas de plugins
+6. Configurações específicas de plugins (airline, ALE, CoC, Telescope, indent-blankline)
+7. Popup de atalhos (`popup.vim`), carregado por último
 
 ---
 
-## coc-settings.json
+## CoC (autocomplete + LSP)
 
-Arquivo propositalmente minimalista.
+Arquivo: `cocconfig.vim`
 
-Não há definição manual de language servers nem sobrescritas agressivas de comportamento.  
-Os LSPs são instalados sob demanda por meio de extensões do CoC.
+O CoC é o motor central de LSP da config. Além dos mapeamentos padrão (`gd`, `gr`, `K`, `<leader>rn` etc.), ele define **onde procurar o `coc-settings.json`**:
 
-Essa abordagem:
-- reduz complexidade desnecessária
-- mantém comportamento previsível
-- facilita backup e portabilidade
-- reforça o uso do CoC como engine, não como framework extensivamente configurado
+```vim
+let g:coc_config_home = expand('<sfile>:h')
+```
+
+Isso faz o CoC usar `config/coc-settings.json` em vez do padrão `~/.config/nvim/coc-settings.json`. O `coc-settings.json` que ainda existe na raiz do repositório é **obsoleto** — foi esvaziado e deixado só como um ponteiro comentado explicando a mudança, pode ser apagado quando quiser.
+
+Extensões carregadas automaticamente via `g:coc_global_extensions` (equivalente a rodar `:CocInstall` em cada uma na primeira vez que o nvim abre):
+
+| Extensão | Linguagem | Motor por trás |
+|---|---|---|
+| `coc-pyright` | Python | Pyright |
+| `coc-rust-analyzer` | Rust | rust-analyzer |
+| `coc-go` | Go | gopls |
+| `coc-java` | Java | eclipse.jdt.ls |
+| `coc-sh` | Shell/Bash | bash-language-server |
+| `coc-json` | JSON | — |
+| `coc-snippets` | (todas) | motor de snippets, usa `vim-snippets` |
+
+COBOL não tem uma extensão CoC madura/oficial. O suporte a ele fica por conta do plugin `COBOL.vim` (syntax/indent/folding) somado ao linter customizado do ALE (ver seção ALE).
+
+### `config/coc-settings.json`
+
+Guarda ajustes finos por linguagem (inlay hints do Pyright e do rust-analyzer, `clippy` como check do Rust, `staticcheck` no gopls, `java.home` apontando pro JDK instalado, sinais de diagnóstico customizados etc.). Comentários `//` são permitidos nesse arquivo (formato JSONC).
+
+---
+
+## ALE (linting e formatação)
+
+Arquivo: `ale.vim`
+
+ALE cobre linting assíncrono e formatação ao salvar (`g:ale_fix_on_save = 1`) para as linguagens onde o LSP do CoC não é suficiente sozinho, ou onde faz sentido ter as duas coisas rodando:
+
+| Linguagem | Linter | Fixer (ao salvar) |
+|---|---|---|
+| Python | `flake8`, `pylint` | — |
+| Java | `checkstyle` | — |
+| C / C++ | `gcc`/`clang`/`cppcheck`, `g++`/`clang`/`clangd`/`cppcheck` | — |
+| Go | `govet` | `gofmt`, `goimports` |
+| COBOL | `cobc` (linter customizado, ver abaixo) | — |
+| Shell | `shellcheck` | `shfmt` |
+| HTML / CSS / JS | `htmlhint` / `stylelint` / `eslint` | — |
+| Rust | — (propositalmente) | `rustfmt` |
+| Todas | — | `trim_whitespace` |
+
+Rust não tem linter do ALE de propósito: o `coc-rust-analyzer` (LSP) já dá diagnóstico em tempo real, então rodar o ALE junto só duplicaria erros na tela. Só o `rustfmt` roda como fixer.
+
+O linter de COBOL é customizado (`ale#linter#Define`), usa o compilador GnuCOBOL (`cobc -fsyntax-only -Wall`) pra checagem sintática sem gerar binário. O formato de erro do `cobc` varia um pouco entre versões do GnuCOBOL — se os erros não aparecerem certinho no seu ambiente, é só ajustar o `callback` dentro de `ale.vim`.
+
+---
+
+## Suporte a Linguagens
+
+Linguagens com suporte "denso" (LSP completo via CoC + linting/formatação via ALE quando aplicável):
+
+- **Python** — `coc-pyright` (tipagem, autocomplete, go-to-def) + `flake8`/`pylint` (ALE)
+- **Rust** — `coc-rust-analyzer` (com `clippy` como check) + `rustfmt` no save
+- **Go** — `coc-go`/gopls (com `staticcheck`) + `govet` + `gofmt`/`goimports` no save
+- **Java** — `coc-java`/eclipse.jdt.ls (usa o `java.home` configurado em `coc-settings.json`) + `checkstyle`
+- **Shell (bash/sh)** — `coc-sh`/bash-language-server + `shellcheck` + `shfmt` no save
+- **COBOL** — syntax/indent/folding via plugin `COBOL.vim`, checagem sintática via ALE + `cobc` (GnuCOBOL)
+
+### Dependências de sistema (fora do Neovim)
+
+Nenhuma dessas é instalada pelo `:PlugInstall`/`:CocInstall` — precisam existir no sistema:
+
+| Linguagem | Precisa ter no PATH |
+|---|---|
+| Python | `python3` (o Pyright roda via Node, não precisa de nada extra) |
+| Rust | toolchain via `rustup`, componente `rustfmt` |
+| Go | `go` (o `gopls` pode ser instalado de dentro do nvim com `:CocCommand go.install.gopls`) |
+| Java | JDK 17+ (o `coc-java` baixa o eclipse.jdt.ls sozinho) |
+| Shell | `shellcheck` e `shfmt` (pacotes do sistema/gerenciador de pacotes) |
+| COBOL | `gnucobol`/`open-cobol` (fornece o `cobc`) |
+| CoC (geral) | Node.js ≥ 18 |
 
 ---
 
@@ -90,11 +161,12 @@ Principais destaques:
 - sonokai: tema principal
 - vim-airline: statusline
 - nerdtree: explorador de arquivos
-- ale: linting assíncrono
+- ale: linting assíncrono e formatação
 - coc.nvim: autocomplete e suporte a LSP
 - telescope.nvim: fuzzy finder
 - indent-blankline.nvim: visualização de níveis de indentação
-- vim-polyglot: suporte a múltiplas linguagens
+- vim-polyglot: suporte a múltiplas linguagens (syntax highlighting)
+- COBOL.vim: suporte dedicado a COBOL (o polyglot não cobre essa linguagem)
 
 Plugins específicos do Neovim são carregados de forma condicional.
 
@@ -105,6 +177,7 @@ Plugins específicos do Neovim são carregados de forma condicional.
 Arquivo: globalsets.vim
 
 Inclui:
+- definição do `mapleader` (espaço), usado por Telescope, CoC e pelo popup de atalhos
 - numeração de linhas
 - destaque da linha atual
 - indentação com tabs (equivalente a 4 espaços)
@@ -115,6 +188,7 @@ Inclui:
 - suporte ao mouse
 - comportamento consistente de splits
 - codificação UTF-8
+- `set hidden` — recomendação do próprio CoC, evita que buffers com alteração não salva travem a navegação via `gd`/`gr`/`CocList`
 
 ---
 

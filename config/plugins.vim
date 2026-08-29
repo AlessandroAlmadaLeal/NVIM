@@ -12,6 +12,10 @@ call plug#begin()
   Plug 'honza/vim-snippets'
   Plug 'lukas-reineke/indent-blankline.nvim'
 
+  " COBOL: syntax/ftplugin/indent/folding dedicados.
+  " O vim-polyglot NAO cobre COBOL, por isso este plugin separado.
+  Plug 'https://codeberg.org/Jorenar/COBOL.vim.git'
+
   if(has("nvim"))
     Plug 'nvim-lua/plenary.nvim'
     Plug 'nvim-telescope/telescope.nvim'

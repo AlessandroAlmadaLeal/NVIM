@@ -1,4 +1,28 @@
-let g:coc_global_extensions = [ 'coc-snippets', ]
+" Faz o coc.nvim procurar/gerar o coc-settings.json dentro desta mesma
+" pasta de config (em vez do padrao ~/.config/nvim/coc-settings.json),
+" assim ele fica versionado junto com o resto da config.
+let g:coc_config_home = expand('<sfile>:h')
+
+" Extensoes do coc.nvim carregadas automaticamente (equivalente a rodar
+" :CocInstall em cada uma). Adicionadas para dar suporte denso as
+" linguagens pedidas:
+"   coc-json          -> valida/autocompleta json (inclusive o proprio coc-settings.json)
+"   coc-pyright       -> Python (Pyright: tipagem, autocomplete, go-to-def)
+"   coc-rust-analyzer -> Rust (rust-analyzer)
+"   coc-go            -> Go (gopls)
+"   coc-java          -> Java (eclipse.jdt.ls)
+"   coc-sh            -> Shell/Bash (bash-language-server)
+" COBOL nao tem extensao coc madura/oficial: o suporte dele fica por conta
+" do plugin COBOL.vim (syntax/indent, ver plugins.vim) + ALE (ver ale.vim)
+let g:coc_global_extensions = [
+      \ 'coc-snippets',
+      \ 'coc-json',
+      \ 'coc-pyright',
+      \ 'coc-rust-analyzer',
+      \ 'coc-go',
+      \ 'coc-java',
+      \ 'coc-sh',
+      \ ]
 
 " https://raw.githubusercontent.com/neoclide/coc.nvim/master/doc/coc-example-config.vim
 

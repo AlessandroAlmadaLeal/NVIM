@@ -1,0 +1,48 @@
+{
+  // Sinais/visual dos diagnosticos (erros, warnings) no signcolumn
+  "diagnostic.errorSign": "✘",
+  "diagnostic.warningSign": "▲",
+  "diagnostic.infoSign": "ℹ",
+  "diagnostic.virtualText": true,
+  "diagnostic.virtualTextCurrentLineOnly": false,
+
+  "suggest.noselect": true,
+  "suggest.enablePreview": true,
+  "suggest.enablePreselect": false,
+
+  // Vinda do coc-settings.json antigo (raiz do repo): evita que o coc
+  // tente usar snippets do UltiSnips pra prompts em python.
+  "snippets.ultisnips.pythonPrompt": false,
+
+  // ---- Python (coc-pyright) ----
+  // OBS: removi daqui o bloco antigo "languageserver.python" que apontava
+  // manualmente pro binario `pyright-langserver`. A extensao coc-pyright
+  // (ver coc_global_extensions em cocconfig.vim) ja faz exatamente isso
+  // por baixo dos panos, entao manter os dois rodava DUAS instancias de
+  // pyright ao mesmo tempo pro mesmo buffer. typeCheckingMode foi migrado
+  // pra baixo, no formato que o coc-pyright espera.
+  "pyright.inlayHints.variableTypes": true,
+  "pyright.inlayHints.functionReturnTypes": true,
+  "python.analysis.typeCheckingMode": "basic",
+
+  // ---- Rust (coc-rust-analyzer) ----
+  "rust-analyzer.check.command": "clippy",
+  "rust-analyzer.inlayHints.enable": true,
+  "rust-analyzer.cargo.buildScripts.enable": true,
+  "rust-analyzer.procMacro.enable": true,
+
+  // ---- Go (coc-go / gopls) ----
+  "go.goplsOptions": {
+    "staticcheck": true,
+    "completeUnimported": true,
+    "usePlaceholders": true
+  },
+
+  // ---- Java (coc-java / eclipse.jdt.ls) ----
+  // java.home preservado do coc-settings.json antigo (raiz do repo) -
+  // sem isso o eclipse.jdt.ls pode tentar usar outro JDK do sistema
+  // (ou nenhum) em vez do que voce ja tinha configurado.
+  "java.home": "/usr/lib/jvm/jdk-25.0.1-oracle-x64",
+  "java.format.enabled": true,
+  "java.signatureHelp.enabled": true
+}
