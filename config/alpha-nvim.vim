@@ -28,6 +28,7 @@ local dashboard = require("alpha.themes.dashboard")
 -- ==========================================================
 
 dashboard.section.header.val = {
+    "", "", "", "", "",
     "  ███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗ ",
     "  ████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║ ",
     "  ██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║ ",
@@ -478,7 +479,7 @@ local function animate_gradient()
     _G.hotline_gradient_timer =
         vim.defer_fn(
             animate_gradient,
-            80
+            30
         )
 end
 
