@@ -19,13 +19,26 @@ endfunction
 autocmd! CursorHold,CursorHoldI * call HighlightWordUnderCursor()
 
 " ---- COBOL ----------------------------------------------------------
-" Guias visuais de coluna do plugin COBOL.vim: desenha o colorcolumn nas
-" bordas da Area A (coluna 8) e Area B (coluna 12), alem do limite de
-" linha em 72 (formato fixo classico). A cor de fundo do colorcolumn ja
-" esta definida em theme.vim (guibg=DarkRed).
+" Guias visuais de coluna do plugin COBOL.vim (formato fixo classico).
+" Conferido direto no codigo-fonte do plugin (ftplugin/cobol.vim): com
+" cobol_colorcolumns=1 ele seta colorcolumn=7,73,80 -> fim da area de
+" sequencia numerica (col 7), limite da area de codigo fixo (col 73) e
+" col 80. A cor de fundo do colorcolumn esta definida em theme.vim.
 let g:cobol_colorcolumns = 1
+
+" Formato fixo do COBOL depende de posicao literal de caractere (colunas
+" 7/73/80 configuradas acima). Tab nao tem largura garantida entre
+" editores/compilador, entao aqui SEMPRE usamos espaco, independente do
+" 'noexpandtab' global (que e proposital pro Go, ver globalsets.vim).
+autocmd FileType cobol setlocal expandtab
 
 autocmd BufRead,BufNewFile *.cob,*.cbl,*.cpy set filetype=cobol
 autocmd FileType cobolfree set cc=
 autocmd BufNewFile *.cob	0read ~/lang/cobol/header.cob
 autocmd BufNewFile *.cbl	0r ~/lang/cobol/header.cob
+
+" ---- Python -----------------------------------------------------------
+" O 'noexpandtab' global (globalsets.vim) e pensado pro Go (gofmt exige
+" tabs). Em Python isso colide com PEP8 e faz o flake8/pylint (ja
+" configurados no ALE) reclamarem (W191) em toda linha indentada.
+autocmd FileType python setlocal expandtab

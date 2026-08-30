@@ -3,17 +3,18 @@
 " =================================================================
 
 let s:current_page = 1
+let s:total_pages = 5
 
 function! s:GetPopupPages(page_num)
     if a:page_num == 1
         return [
             \ "╔══════════════════════════════════════════════════════════════════════════════╗",
-            \ "║                 GUIA RÁPIDO DE ATALHOS & DICAS [Página 1/3]                  ║",
+            \ "║                 GUIA RÁPIDO DE ATALHOS & DICAS [Página 1/5]                  ║",
             \ "╚══════════════════════════════════════════════════════════════════════════════╝",
             \ "",
             \ " ── [ 1. TECLA LEADER ] ────────────────────────────────────────────────────── ",
-            \ "    • Padrão do Neovim : Barra invertida (\)",
-            \ "    • Dica de Ouro     : Defina 'let mapleader = \" \"' no globalsets.vim",
+            \ "    • Sua leader é a barra de espaço (definida em globalsets.vim).",
+            \ "    • Toda vez que ver <leader> num atalho abaixo, é Espaço + a tecla.",
             \ "",
             \ " ── [ 2. GERENCIAMENTO DE ARQUIVOS ] ───────────────────────────────────────── ",
             \ "    Ctrl + e             → Abrir / Fechar NERDTree",
@@ -21,6 +22,7 @@ function! s:GetPopupPages(page_num)
             \ "    <leader>ff           → Buscar arquivos (Telescope)",
             \ "    <leader>fg           → Buscar conteúdo/texto nos arquivos",
             \ "    <leader>fb           → Listar buffers abertos",
+            \ "    <leader>fh           → Buscar na documentação/help do Vim",
             \ "",
             \ "──────────────────────────────────────────────────────────────────────────────",
             \ "     [ Pressione 'l' ou TAB para Próxima | 'q' ou ESC para Fechar ]            "
@@ -28,7 +30,7 @@ function! s:GetPopupPages(page_num)
     elseif a:page_num == 2
         return [
             \ "╔══════════════════════════════════════════════════════════════════════════════╗",
-            \ "║                 GUIA RÁPIDO DE ATALHOS & DICAS [Página 2/3]                  ║",
+            \ "║                 GUIA RÁPIDO DE ATALHOS & DICAS [Página 2/5]                  ║",
             \ "╚══════════════════════════════════════════════════════════════════════════════╝",
             \ "",
             \ " ── [ 3. NAVEGAÇÃO DE SPLITS & ABAS ] ──────────────────────────────────────── ",
@@ -44,14 +46,15 @@ function! s:GetPopupPages(page_num)
             \ "    Ctrl + a             → Selecionar todo o código",
             \ "    Ctrl + i             → Reindentar todo o código (gg=G)",
             \ "    Ctrl + t             → Abrir terminal horizontal",
+            \ "    <leader>h            → Reabre este guia (você está aqui agora)",
             \ "",
             \ "──────────────────────────────────────────────────────────────────────────────",
             \ " [ Pressione 'h' p/ Anterior | 'l' ou TAB p/ Próxima | 'q' ou ESC p/ Fechar ]  "
             \ ]
-    else
+    elseif a:page_num == 3
         return [
             \ "╔══════════════════════════════════════════════════════════════════════════════╗",
-            \ "║                 GUIA RÁPIDO DE ATALHOS & DICAS [Página 3/3]                  ║",
+            \ "║                 GUIA RÁPIDO DE ATALHOS & DICAS [Página 3/5]                  ║",
             \ "╚══════════════════════════════════════════════════════════════════════════════╝",
             \ "",
             \ " ── [ 5. COMANDOS CLÁSSICOS DO VIM ] ───────────────────────────────────────── ",
@@ -67,6 +70,53 @@ function! s:GetPopupPages(page_num)
             \ "    /\\v(foo|bar)         → Busca condicional (encontra 'foo' OU 'bar')",
             \ "    /\\d+                 → Localiza sequências numéricas (Digits)",
             \ "    :%s/antigo/novo/g    → Substituir 'antigo' por 'novo' no arquivo todo",
+            \ "",
+            \ "──────────────────────────────────────────────────────────────────────────────",
+            \ " [ Pressione 'h' p/ Anterior | 'l' ou TAB p/ Próxima | 'q' ou ESC p/ Fechar ]  "
+            \ ]
+    elseif a:page_num == 4
+        return [
+            \ "╔══════════════════════════════════════════════════════════════════════════════╗",
+            \ "║                 GUIA RÁPIDO DE ATALHOS & DICAS [Página 4/5]                  ║",
+            \ "╚══════════════════════════════════════════════════════════════════════════════╝",
+            \ "",
+            \ " ── [ 7. LSP / CoC (autocomplete, ir-para-definição, etc.) ] ────────────────── ",
+            \ "    gd                   → Ir para a definição do símbolo",
+            \ "    gr                   → Listar referências (onde é usado)",
+            \ "    gi                   → Ir para a implementação",
+            \ "    gy                   → Ir para a definição de tipo",
+            \ "    K                    → Mostrar documentação (hover)",
+            \ "    [g  /  ]g            → Diagnóstico anterior / próximo",
+            \ "    <leader>rn           → Renomear símbolo em todo o projeto",
+            \ "    <leader>f            → Formatar código selecionado",
+            \ "    <leader>ac           → Sugerir correções (code action) no cursor",
+            \ "    <leader>qf           → Aplicar correção rápida no diagnóstico atual",
+            \ "",
+            \ " ── [ 8. LISTAS DO CoC ] ───────────────────────────────────────────────────── ",
+            \ "    <space>a             → Listar todos os diagnósticos do arquivo",
+            \ "    <space>o             → Outline (estrutura) do arquivo atual",
+            \ "    <space>s             → Buscar símbolos no projeto todo",
+            \ "    <space>e             → Gerenciar extensões do coc instaladas",
+            \ "",
+            \ "──────────────────────────────────────────────────────────────────────────────",
+            \ " [ Pressione 'h' p/ Anterior | 'l' ou TAB p/ Próxima | 'q' ou ESC p/ Fechar ]  "
+            \ ]
+    else
+        return [
+            \ "╔══════════════════════════════════════════════════════════════════════════════╗",
+            \ "║                 GUIA RÁPIDO DE ATALHOS & DICAS [Página 5/5]                  ║",
+            \ "╚══════════════════════════════════════════════════════════════════════════════╝",
+            \ "",
+            \ " ── [ 9. ALE (lint + formatação automática) ] ──────────────────────────────── ",
+            \ "    • Ao salvar, formata sozinho: Go (gofmt/goimports), Rust (rustfmt),",
+            \ "      Shell (shfmt). Os demais só recebem lint (aviso), sem reescrever.",
+            \ "    • Python → flake8 + pylint   |   Java → checkstyle",
+            \ "    • Go → govet   |   Shell → shellcheck   |   COBOL → cobc (GnuCOBOL)",
+            \ "",
+            \ " ── [ 10. SUPORTE POR LINGUAGEM ] ──────────────────────────────────────────── ",
+            \ "    Python, Rust, Go, Java, Shell → LSP completo (gd/gr/K funcionam)",
+            \ "    COBOL   → syntax/indent (COBOL.vim) + colunas 7/73/80 visíveis",
+            \ "              (sem LSP oficial maduro; indentação sempre em espaço aqui)",
             \ "",
             \ "──────────────────────────────────────────────────────────────────────────────",
             \ "     [ Pressione 'h' ou S-TAB para Anterior | 'q' ou ESC para Fechar ]         "
@@ -145,10 +195,10 @@ endfunction
 
 function! s:ChangePage(direction, win, buf)
     let s:current_page += a:direction
-    if s:current_page > 3
+    if s:current_page > s:total_pages
         let s:current_page = 1
     elseif s:current_page < 1
-        let s:current_page = 3
+        let s:current_page = s:total_pages
     endif
     call UpdatePopupPage(a:win, a:buf, s:current_page)
 endfunction

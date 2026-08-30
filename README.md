@@ -220,8 +220,9 @@ Principais atalhos:
 - Seleção completa do buffer
 - Reindentação global
 - Abertura rápida de terminal horizontal
+- `<leader>h` → abre o popup de ajuda paginado (5 páginas: arquivos, splits/edição, comandos clássicos do Vim, LSP/CoC, ALE/linguagens)
 
-Os atalhos seguem uma lógica voltada à produtividade e à memória muscular.
+Os atalhos seguem uma lógica voltada à produtividade e à memória muscular. Todos os mapeamentos usam `noremap`/`nnoremap` (não-recursivos), pra evitar que outro plugin remapeando a mesma tecla de destino cause loop ou comportamento inesperado.
 
 ---
 
