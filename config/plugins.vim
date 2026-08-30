@@ -11,6 +11,7 @@ call plug#begin()
   Plug 'neoclide/coc.nvim', { 'branch' : 'release'}
   Plug 'honza/vim-snippets'
   Plug 'lukas-reineke/indent-blankline.nvim'
+  Plug 'goolord/alpha-nvim'
 
   " COBOL: syntax/ftplugin/indent/folding dedicados.
   " O vim-polyglot NAO cobre COBOL, por isso este plugin separado.
