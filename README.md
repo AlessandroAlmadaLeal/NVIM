@@ -30,7 +30,6 @@ Shell: ZSH
 ```text
 nvim/
 ├── init.vim
-├── coc-settings.json         # obsoleto, mantido só como ponteiro (ver seção CoC)
 └── config/
     ├── plugins.vim
     ├── globalsets.vim
@@ -40,7 +39,7 @@ nvim/
     ├── airline.vim
     ├── ale.vim
     ├── cocconfig.vim
-    ├── coc-settings.json      # configuração real do CoC/LSP, fica aqui
+    ├── coc-settings.json      # configuração real do CoC/LSP
     ├── telescope.vim
     ├── popup.vim
     └── identblankline.lua
@@ -80,7 +79,7 @@ O CoC é o motor central de LSP da config. Além dos mapeamentos padrão (`gd`, 
 let g:coc_config_home = expand('<sfile>:h')
 ```
 
-Isso faz o CoC usar `config/coc-settings.json` em vez do padrão `~/.config/nvim/coc-settings.json`. O `coc-settings.json` que ainda existe na raiz do repositório é **obsoleto** — foi esvaziado e deixado só como um ponteiro comentado explicando a mudança, pode ser apagado quando quiser.
+Isso faz o CoC usar `config/coc-settings.json` em vez do padrão `~/.config/nvim/coc-settings.json`. O `coc-settings.json` antigo que ficava solto na raiz do repositório (órfão, sem efeito nenhum desde essa mudança) já foi removido.
 
 Extensões carregadas automaticamente via `g:coc_global_extensions` (equivalente a rodar `:CocInstall` em cada uma na primeira vez que o nvim abre):
 

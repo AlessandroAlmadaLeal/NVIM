@@ -29,8 +29,16 @@ source ~/.config/nvim/config/cocconfig.vim
 " Fuzzy finder plugin configuration (e.g., Telescope)
 source ~/.config/nvim/config/telescope.vim
 
+" Dashboard plugin configuration (Alpha-Nvim)
+source ~/.config/nvim/config/alpha-nvim.vim
+
 " Indent blankline configuration (e. g., IndentLine)
 source ~/.config/nvim/config/identblankline.lua
+
+" Hotline Miami score popup: recompensa visual (sem contador) ao usar
+" comandos avancados do teclado (text objects, marcas, macros, regex,
+" visual block).
+source ~/.config/nvim/config/hotline.lua
 
 " --- SHORTCUT HELPER POPUP WINDOW ---
 
