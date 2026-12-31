@@ -35,10 +35,9 @@ source ~/.config/nvim/config/alpha-nvim.vim
 " Indent blankline configuration (e. g., IndentLine)
 source ~/.config/nvim/config/identblankline.lua
 
-" Hotline Miami score popup: recompensa visual (sem contador) ao usar
-" comandos avancados do teclado (text objects, marcas, macros, regex,
-" visual block).
-source ~/.config/nvim/config/hotline.lua
+" Avisos discretos de 2 segundos (macro, arquivo recarregado, somente
+" leitura, clipboard indisponivel).
+source ~/.config/nvim/config/avisos.lua
 
 " --- SHORTCUT HELPER POPUP WINDOW ---
 
