@@ -29,7 +29,7 @@ set splitright
 set splitbelow
 set autoread
 set mouse=a
-set clipboard=unnamed
+set clipboard=unnamedplus
 filetype on
 filetype plugin on
 filetype indent on

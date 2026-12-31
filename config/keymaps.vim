@@ -33,8 +33,10 @@ noremap <A-Down> <C-w>s
 	nnoremap <A-d> :m . 1<CR>
 	" Ctrl + a: Select all code.
 	nnoremap <C-a> ggVG
-	" Ctrl + i: Autoident all code.
-	nnoremap <C-i> gg=G
+	" <leader>= (espaço + =): Autoident all code.
+	" Antes era Ctrl + i, que no terminal costuma ser a mesma tecla que Tab
+	" e bloqueava o Ctrl + i nativo (avançar na lista de saltos).
+	nnoremap <leader>= gg=G
 
 	" <leader>h (espaço + h): Abre o popup de ajuda/atalhos.
 	" Antes era ",h" (sem nenhuma relação com o resto dos atalhos, que já
