@@ -59,13 +59,13 @@ dashboard.section.buttons.val = {
 
     dashboard.button(
         "r",
-        "  Arquivos recentes",
+        "  Arquivos recentes",
         ":Telescope oldfiles <CR>"
     ),
 
     dashboard.button(
         "g",
-        "  Buscar texto",
+        "  Buscar texto",
         ":Telescope live_grep <CR>"
     ),
 
@@ -77,7 +77,7 @@ dashboard.section.buttons.val = {
 
     dashboard.button(
         "q",
-        "  Sair",
+        "  Sair",
         ":qa<CR>"
     ),
 }
