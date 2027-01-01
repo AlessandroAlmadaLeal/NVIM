@@ -3,8 +3,8 @@
   "private": true,
   "description": "ESLint usado pelo ALE no Neovim. Instalar com: npm install",
   "devDependencies": {
-    "@eslint/js": "^9.38.0",
-    "eslint": "^9.38.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
     "globals": "^16.4.0"
   }
 }
