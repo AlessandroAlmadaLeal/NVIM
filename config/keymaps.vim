@@ -28,7 +28,7 @@ noremap <A-Down> <C-w>s
 	" Ctrl + ArrowDown: Close tab (because I don't use below tab.
 	nnoremap <C-Down> :bd<CR>
 	" Alt + u: Carry line Up.
-	nnoremap <A-u> :m . -1<CR>
+	nnoremap <A-u> :m .-2<CR>
 	" Alt + d: Carry line Down.
 	nnoremap <A-d> :m . 1<CR>
 	" Ctrl + a: Select all code.

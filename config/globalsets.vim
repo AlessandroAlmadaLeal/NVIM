@@ -21,7 +21,7 @@ set smartcase
 set scrolloff=8
 set signcolumn=yes
 set cmdheight=2
-set updatetime=100
+set updatetime=300
 set encoding=utf-8
 set nobackup
 set nowritebackup

@@ -19,7 +19,7 @@ let g:ale_linters = {
 \ 'html': ['htmlhint'],
 \ 'css': ['stylelint'],
 \ 'javascript': ['eslint'],
-\ 'python': ['flake8', 'pylint'],
+\ 'python': ['ruff'],
 \ 'java': ['checkstyle'],
 \ 'c': ['gcc', 'clang', 'cppcheck'],
 \ 'cpp': ['g++', 'clang', 'clangd', 'cppcheck'],
@@ -38,3 +38,13 @@ let g:ale_fixers = {
 \}
 
 let g:ale_fix_on_save = 1
+
+" Em Markdown, dois espacos no fim da linha sao quebra de linha: nao limpar.
+augroup AleMarkdown
+  autocmd!
+  autocmd FileType markdown let b:ale_fix_on_save = 0
+augroup END
+
+" Verifica so ao abrir e salvar, para aliviar a CPU.
+let g:ale_lint_on_text_changed = 'never'
+let g:ale_lint_on_insert_leave = 0

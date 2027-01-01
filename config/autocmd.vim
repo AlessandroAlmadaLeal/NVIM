@@ -34,11 +34,10 @@ autocmd FileType cobol setlocal expandtab
 
 autocmd BufRead,BufNewFile *.cob,*.cbl,*.cpy set filetype=cobol
 autocmd FileType cobolfree set cc=
-autocmd BufNewFile *.cob	0read ~/lang/cobol/header.cob
-autocmd BufNewFile *.cbl	0r ~/lang/cobol/header.cob
+" Insere o cabecalho em arquivos novos, so se o modelo existir.
+autocmd BufNewFile *.cob,*.cbl if filereadable(expand('~/lang/cobol/header.cob')) | 0read ~/lang/cobol/header.cob | endif
 
 " ---- Python -----------------------------------------------------------
 " O 'noexpandtab' global (globalsets.vim) e pensado pro Go (gofmt exige
-" tabs). Em Python isso colide com PEP8 e faz o flake8/pylint (ja
-" configurados no ALE) reclamarem (W191) em toda linha indentada.
+" tabs). Em Python isso colide com a PEP8, que pede espacos.
 autocmd FileType python setlocal expandtab
