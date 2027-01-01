@@ -48,3 +48,22 @@ augroup END
 " Verifica so ao abrir e salvar, para aliviar a CPU.
 let g:ale_lint_on_text_changed = 'never'
 let g:ale_lint_on_insert_leave = 0
+
+" ESLint: fica em ~/.config/nvim/eslint (instalar la com `npm install`).
+" Se o projeto tiver ESLint ou eslint.config proprios, eles tem prioridade.
+let s:eslint = expand('<sfile>:p:h:h') . '/eslint'
+let g:ale_javascript_eslint_executable = s:eslint . '/eslint.sh'
+
+function! s:ConfigEslint() abort
+  let l:cfg = ale#handlers#eslint#FindConfig(bufnr('%'))
+  if fnamemodify(l:cfg, ':t') =~# '^\.\?eslint'
+    let b:ale_javascript_eslint_options = ''
+  else
+    let b:ale_javascript_eslint_options = '--config ' . ale#Escape(s:eslint . '/eslint.config.mjs')
+  endif
+endfunction
+
+augroup AleEslint
+  autocmd!
+  autocmd FileType javascript call s:ConfigEslint()
+augroup END
